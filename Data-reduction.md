@@ -1,5 +1,3 @@
-## Data reduction
-
 ### Format
 The target format is the Hierarchical Data Format (HDF) in version 5, a well established data format
 with good reading routines for Python, Matlab and IDL.
