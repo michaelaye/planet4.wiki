@@ -13,6 +13,20 @@ for someone absolutely requiring it to be a string, I could make this optional.
 
 ### Filtering / Cleaning
 
+### Application
+The application is called `planet4_reduction.py' and when called with `-h` for help, it provides the following output:
+> usage: planet4_reduction.py [-h] [--raw_times] [--keep_dirt] csv_fname
+
+> positional arguments:
+>   csv_fname    Provide the filename of the database dump csv-file here.
+
+> optional arguments:
+>   -h, --help   show this help message and exit
+>   --raw_times  Do not parse the times into a Python datetime object. For the
+>                stone-age. ;) Default: parse into datetime object.
+>   --keep_dirt  Do not filter for dirty data. Keep everything. Default: Do the
+>                filtering.
+
 ### Reduction levels
 I produce different versions of the reduced dataset, increasing in reduction, resulting in smaller
 and faster to read files.
