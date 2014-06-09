@@ -21,7 +21,12 @@ Some markings for fans and blotches have some of their required data fields empt
     blotch_data_cols = 'x y image_x image_y radius_1 radius_2'.split()
     fan_data_cols = 'x y image_x image_y distance angle spread'.split()
     ```
-2. Filter the data for these columns and then filter out any rows that have any of these fields empty.
+2. For each marking ['fan', 'blotch'] do:
+    
+    1. Split the data in this `marking` data and the `rest`.
+    2. Filter the `marking ` data for the respective required columns.
+    3. Filter out any rows that have any of these fields empty.
+    4. Combine the reduced `marking` data with the `rest`.
 
 Additionally, the data is parsed for empty lines, because the current Mongo dump file contains an empty line at the end. So far this search does not take too much time. Maybe in the future one needs to only check the last line for emptiness, to speed things up.
 
