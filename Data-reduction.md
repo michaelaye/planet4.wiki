@@ -16,9 +16,12 @@ The current default production is:
 
 1. Starting from a CSV file with name `datestring.csv`
 2. 
+
 ### Application
+
 The application is called `planet4_reduction.py` and when called with `-h` for help, it provides the following output:
 
+```python
     usage: planet4_reduction.py [-h] [--raw_times] [--keep_dirt] csv_fname
 
     positional arguments:
@@ -30,6 +33,7 @@ The application is called `planet4_reduction.py` and when called with `-h` for h
                stone-age. ;) Default: parse into datetime object.
       --keep_dirt  Do not filter for dirty data. Keep everything. Default: Do the
                    filtering.
+```
 
 ### Reduction levels
 I produce different versions of the reduced dataset, increasing in reduction, resulting in smaller
