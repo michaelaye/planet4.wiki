@@ -77,6 +77,7 @@ The way querying works (amazingly fast, btw), for example to get all data for on
 ```python
 data = pd.read_hdf(database_fname, 'df', where='image_id=<image_id>')
 ```
+where `df` is the HDF internal handle for the table. This is required because HDF files can contain more than one table structure.
 
 Product file name is `yyyy-mm-dd_planet_four_classifications_queryable.h5`
 
