@@ -16,6 +16,7 @@ This has been made optional by calling the reduction routine with the option `--
 Some markings for fans and blotches have some of their required data fields empty. By default we are removing these from the HDF5 database files. The way this is done is:
 
 1. Define the required columns for both fan and blotch markings. These are:
+    
     ```python
     blotch_data_cols = 'x y image_x image_y radius_1 radius_2'.split()
     fan_data_cols = 'x y image_x image_y distance angle spread'.split()
