@@ -16,10 +16,10 @@ This has been made optional by calling the reduction routine with the option `--
 Some markings for fans and blotches have some of their required data fields empty. By default we are removing these from the HDF5 database files. The way this is done is:
 
 1. Define the required columns for both fan and blotch markings. These are:
-```python
-blotch_data_cols = 'x y image_x image_y radius_1 radius_2'.split()
-fan_data_cols = 'x y image_x image_y distance angle spread'.split()
-```
+    ```python
+    blotch_data_cols = 'x y image_x image_y radius_1 radius_2'.split()
+    fan_data_cols = 'x y image_x image_y distance angle spread'.split()
+    ```
 2. Filter the data for these columns and then filter out any rows that have any of these fields empty.
 
 Additionally, the data is parsed for empty lines, because the current Mongo dump file contains an empty line at the end. So far this search does not take too much time. Maybe in the future one needs to only check the last line for emptiness, to speed things up.
