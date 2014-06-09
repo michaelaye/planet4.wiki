@@ -28,7 +28,7 @@ Some markings for fans and blotches have some of their required data fields empt
     3. Filter out any rows that have any of these fields empty.
     4. Combine the reduced `marking` data with the `rest`.
 
-To be noted: This incomplete data are not only from the first days during the TV event, but, albeit at lower frequency, scattered throughout the next year.
+To be noted: These incomplete data are not only from the first days during the TV event, but, albeit at lower frequency, scattered throughout the next year.
 
 Additionally, the data is parsed for empty lines, because the current Mongo dump file contains an empty line at the end. So far this search does not take too much time. Maybe in the future one needs to only check the last line for emptiness, to speed things up.
 
