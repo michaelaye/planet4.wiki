@@ -8,7 +8,8 @@ While parsing, values of 'null' are being replaced by numpy.NaN.
 I made the conscious decision to _NOT_ replace `None` in the `marking` column by NaN because that
 detail is in itself useable data.
 
-The `acquisition_date` column is currently being parsed to a python datetime.This has been made optional by calling the reduction routine with the option `--raw_times`.
+Both the `acquisition_date` and the 'created_at' column are currently being parsed to a python datetime.
+This has been made optional by calling the reduction routine with the option `--raw_times`.
 
 ### Filtering / Cleaning
 
