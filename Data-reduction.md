@@ -57,24 +57,26 @@ and faster to read files.
 For all file names the date part indicates the date of the database dump which is delivered every
 by Stuart.
 
-#### Level 0
-All data from the CSV Mongo dump is included, but converted to a fast loadable fixed format HDF file.
-No filtering was done.
+#### Level `Fast_Read`
+This file is a fixed table format for all cleaned data,
+in case one needs to read everything into memory the fastest way.
 
-Product file name is `20xx-xx-xx_planet_four_classifications_L0.h5`
+Above mentioned filtering was applied, so tutorials and incomplete data rows removed.
 
-#### Level 1
-This product splits up into fan, blotch
+Product file name is `yyyy-mm-dd_planet_four_classifications_fast_all_read.h5`
 
-Product file name is `planet_four_level_2_20xx-xx-xx.h5`
-#### Level 2
-This product is reduced to the data records that are finished in Planet4 terms, which is currently
-defined has having 30 individual analyses performed on a specific Planet4 subframe.
+#### Level `Queryable`
+This file is the data of Level 1, but combined with a multi-column index, to be able to query the database file.
+The data columns that can be filtered for are:
+```python
+data_columns=['classification_id', 'image_id',
+              'image_name', 'user_name', 'marking',
+              'acquisition_date', 'local_mars_time'])
+```
 
-Product file name is `planet_four_level_2_20xx-xx-xx.h5`
+Product file name is `yyyy-mm-dd_planet_four_classifications_queryable.h5`
 
-#### Level 3
-This product is reduced further from Level 2 by only including data records with `markings!='None'`.
-In other words, each data record of this data product has marking data in it.
+#### Level `Retired` (not yet implemented in reduction.py)
+This product is reduced to only included image_id's that have been retired (> 30 analyses done.)
 
-Product file name is `planet_four_level_3_20xx-xx-xx.h5`
+Product file name is `yyyy-mm-dd_planet_four_classifications_retired.h5`
