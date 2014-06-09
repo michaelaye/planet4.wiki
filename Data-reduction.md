@@ -21,7 +21,7 @@ The current default production is:
 
 The application is called `planet4_reduction.py` and when called with `-h` for help, it provides the following output:
 
-```python
+```bash
     usage: planet4_reduction.py [-h] [--raw_times] [--keep_dirt] csv_fname
 
     positional arguments:
