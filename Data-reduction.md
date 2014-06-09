@@ -73,6 +73,10 @@ data_columns=['classification_id', 'image_id',
               'image_name', 'user_name', 'marking',
               'acquisition_date', 'local_mars_time'])
 ```
+The way querying works (amazingly fast, btw), for example to get all data for one image_id:
+```python
+data = pd.read_hdf(database_fname, 'df', where='image_id=<image_id>')
+```
 
 Product file name is `yyyy-mm-dd_planet_four_classifications_queryable.h5`
 
