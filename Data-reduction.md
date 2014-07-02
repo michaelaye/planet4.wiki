@@ -28,13 +28,11 @@ Some markings for fans and blotches have some of their required data fields empt
     3. Filter out any rows that have any of these fields empty.
     4. Combine the reduced `marking` data with the `rest`.
 
-To be noted: These incomplete data are not only from the first days during the TV event, but, albeit at lower frequency, scattered throughout the next year.
-
-Additionally, the data is parsed for empty lines, because the current Mongo dump file contains an empty line at the end. So far this search does not take too much time. Maybe in the future one needs to only check the last line for emptiness, to speed things up.
+**To be noted: These incomplete data are not only from the first days during the TV event, but, albeit at lower frequency, scattered throughout the next year.**
 
 ### Application
 
-The application is called `planet4_reduction.py` and when called with `-h` for help, it provides the following output:
+The application is called `reduction.py` and when called with `-h` for help, it provides the following output:
 
 ```bash
     usage: planet4_reduction.py [-h] [--raw_times] [--keep_dirt] csv_fname
@@ -66,14 +64,14 @@ Above mentioned filtering was applied, so tutorials and incomplete data rows rem
 Product file name is `yyyy-mm-dd_planet_four_classifications_fast_all_read.h5`
 
 #### Level `Queryable`
-This file is the data of Level 1, but combined with a multi-column index, to be able to query the database file.
+This file is the data of Level 'Fast_Read', but combined with a multi-column index, to be able to query the database file.
 The data columns that can be filtered for are:
 ```python
 data_columns=['classification_id', 'image_id',
               'image_name', 'user_name', 'marking',
               'acquisition_date', 'local_mars_time'])
 ```
-The way querying works (amazingly fast, btw), for example to get all data for one image_id:
+The way querying works (amazingly fast, btw.), for example to get all data for one image_id:
 ```python
 data = pd.read_hdf(database_fname, 'df', where='image_id=<image_id>')
 ```
