@@ -64,7 +64,7 @@ Above mentioned filtering was applied, so tutorials and incomplete data rows rem
 Product file name is `yyyy-mm-dd_planet_four_classifications_fast_all_read.h5`
 
 #### Level `Queryable`
-This file is the data of Level 'Fast_Read', but combined with a multi-column index, to be able to query the database file.
+This file is the data of Level `Fast_Read`, but combined with a multi-column index, to be able to query the database file.
 The data columns that can be filtered for are:
 ```python
 data_columns=['classification_id', 'image_id',
