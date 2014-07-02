@@ -3,7 +3,7 @@ I wrote a litte checking tool that enables you to see for each of the html gold 
 
 Here are the steps how to use it:
 
-1. Exeute the standard data reduction pipeline as instructed here: {} This will create the HDF5 database files in the same folder where you have saved the CSV database dump file. **Note: This step will create currently approx. 5 GB of data.**
+1. Exeute the standard data reduction pipeline as instructed [here](Standard reduction pipeline). This will create the HDF5 database files in the same folder where you have saved the CSV database dump file. **Note: This step will create currently approx. 5 GB of data.**
 2. Go to the `P4_sandbox/planet4` folder.
 3. Locate the program `gold_standard_checker.py`. When launching it with option `-h` you get some (hopefully) helpful text, but in summary, it has 
     * one required (i.e. 'positional') argument which is the path to the HTML file you want to check your status for,
