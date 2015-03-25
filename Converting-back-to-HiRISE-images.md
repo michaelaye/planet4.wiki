@@ -4,3 +4,5 @@
 with
 * x,y -> tile pixel position
 * x', y' -> position on HiRISE full image
+* xoffset = 740
+* yoffset = 548
