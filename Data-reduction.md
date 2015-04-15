@@ -47,9 +47,23 @@ Both the `acquisition_date` and the `created_at` column are currently being pars
 This datatype has the great advantage of available tools that deal with time-related plots, groupings and sortings automatically.
 In case this is not what the user wants, this conversion can be omitted by using the option `--raw_times` when performing the data reduction.
 
+### Tutorials split-off
+
+Next I split off the tutorials into its own HDF file. This is useful if one wants to study the tutorial performance per se and to not confuse the science results with the tutorial data.
+The file pattern for the tutorial file is `{}_tutorials.h5` with `{}` standing for the basename of the CSV filename.
+
 ### Filtering / Cleaning
 
-Some markings for fans and blotches have some of their required data fields empty. By default we are removing these from the HDF5 database files. The way this is done is:
+#### Empty lines
+
+Some earlier CSV dumps had empty and/or NaN lines in them, or the CSV parser created them for something unreadable in the CSV file. It does not seem to happen lately anymore, but nevertheless I am dropping completely empty and NaN-ed lines like this:
+```python
+df = df.dropna(how='all')
+```
+
+#### Incomplete data-sets
+
+Some markings for fans and blotches have some of their required data fields empty. By default we are removing these from the HDF5 database files. The way this is done in [scan_for_incomplete](https://github.com/CitizenScienceInAstronomyWorkshop/P4_sandbox/blob/c0b3282fd1ed071a4680b247029516d719be6a64/planet4/reduction.py#L39-60)
 
 1. Define the required columns for both fan and blotch markings. These are:
     
@@ -62,9 +76,29 @@ Some markings for fans and blotches have some of their required data fields empt
     1. Split the data in this `marking` data and the `rest`.
     2. Filter the `marking ` data for the respective required columns.
     3. Filter out any rows that have any of these fields empty.
-    4. Combine the reduced `marking` data with the `rest`.
+    4. Combine the reduced `marking` data with the `rest` of the data file.
 
-**To be noted: These incomplete data are not only from the first days during the TV event, but, albeit at lower frequency, scattered throughout the next year.**
+**To be noted: These incomplete data are not only from the first days during the TV event, but, albeit at lower frequency, scattered throughout the dataset.**
+
+### Fast Read
+By default, this is excluded, but if called with `--do_fastread`, then the reduction pipeline can create an unindexed, and therefore smaller and faster readable HDF5 file. This is useful if you have a machine with a huge amount of RAM and you want to play with the whole dataset at once.
+
+### Convert blotch angles
+
+The blotch angles suffer from an anti-symmetry depending on the way the drawing was done. A blotch drawn in parallel to the x-axis starting from the right to the left has an angle of 180 degrees, while drawn from the left to the right an angle of 0, all the while it shows perfectly the same. This skews the mean-value creation after clustering and can create the amusing display of the mean-value being orthogonal to the original markings.
+I apply the following algorithm to unify the blotch angles:
+```python
+def convert_ellipse_angles(df):
+    def func(angle):
+        if angle < 0:
+            return angle+180
+        elif angle > 180:
+            return angle - 180
+        else:
+            return angle
+    df.loc[df.marking == 'blotch', 'angle'].map(func)
+    return
+```
 
 ### Application
 
