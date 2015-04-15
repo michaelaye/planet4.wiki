@@ -1,3 +1,13 @@
+## tl;dr (for the impatient)
+
+```bash
+python reduction.py path_to_csv_file
+```
+will create an HDF file with indexes, so it's query-able for values, for example like so:
+```python
+df = pd.read_hdf(path_to_hdf_file, 'df', where="image_id==PSP_003092_0985")
+```
+
 ## Intro
 
 The [reduction](https://github.com/CitizenScienceInAstronomyWorkshop/P4_sandbox/blob/master/planet4/reduction.py) module offers a standard data reduction pipeline starting from the weekly CSV dump into a fast on-disk query-able HDF5 data file.
