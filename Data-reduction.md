@@ -7,6 +7,23 @@ will create an HDF file with indexes, so it's query-able for values, for example
 ```python
 df = pd.read_hdf(path_to_hdf_file, 'df', where="image_id==PSP_003092_0985")
 ```
+These are the options for the reduction module:
+```bash
+$ python reduction.py --help
+usage: reduction.py [-h] [--raw_times] [--keep_dirt] [--do_fastread] csv_fname
+
+positional arguments:
+  csv_fname      Provide the filename of the database dump csv-file here.
+
+optional arguments:
+  -h, --help     show this help message and exit
+  --raw_times    Do not parse the times into a Python datetime object. For the
+                 stone-age. ;) Default: parse into datetime object.
+  --keep_dirt    Do not filter for dirty data. Keep everything. Default: Do
+                 the filtering.
+  --do_fastread  Produce the fast-read database file for complete read into
+                 memory.
+```
 
 ## Intro
 
