@@ -100,28 +100,10 @@ def convert_ellipse_angles(df):
     return
 ```
 
-### Application
-
-The application is called `reduction.py` and when called with `-h` for help, it provides the following output:
-
-```bash
-    usage: planet4_reduction.py [-h] [--raw_times] [--keep_dirt] csv_fname
-
-    positional arguments:
-      csv_fname    Provide the filename of the database dump csv-file here.
-
-    optional arguments:
-          -h, --help   show this help message and exit
-      --raw_times  Do not parse the times into a Python datetime object. For the
-               stone-age. ;) Default: parse into datetime object.
-      --keep_dirt  Do not filter for dirty data. Keep everything. Default: Do the
-                   filtering.
-```
 
 ### Reduction levels
-I produce different versions of the reduced dataset, increasing in reduction, resulting in smaller
-and faster to read files.
 
+Different versions of the reduced dataset can be produced.
 For all file names the date part indicates the date of the database dump which is delivered every
 by Stuart.
 
@@ -129,7 +111,7 @@ by Stuart.
 This file is a fixed table format for all cleaned data,
 in case one needs to read everything into memory the fastest way.
 
-Above mentioned filtering was applied, so tutorials and incomplete data rows removed.
+Above mentioned filtering was applied, so tutorials and incomplete data rows removed and blotch angles normalized.
 
 Product file name is `yyyy-mm-dd_planet_four_classifications_fast_all_read.h5`
 
@@ -150,6 +132,9 @@ where `df` is the HDF internal handle for the table. This is required because HD
 Product file name is `yyyy-mm-dd_planet_four_classifications_queryable.h5`
 
 #### Level `Retired` (not yet implemented in reduction.py)
-This product is reduced to only included image_id's that have been retired (> 30 analyses done.)
+
+    This might be a convenient data product to have, but I did not get around to add it to the standard reduction yet.
+
+This product is reduced to only included image_id's that have been retired (> 30 classifications performed.)
 
 Product file name is `yyyy-mm-dd_planet_four_classifications_retired.h5`
