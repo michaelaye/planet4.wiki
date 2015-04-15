@@ -1,15 +1,24 @@
+## Intro
+
+The [reduction](https://github.com/CitizenScienceInAstronomyWorkshop/P4_sandbox/blob/master/planet4/reduction.py) module offers a standard data reduction pipeline starting from the weekly CSV dump into a fast on-disk query-able HDF5 data file.
+
 ### Format
 The target format is the Hierarchical Data Format (HDF) in version 5, a well established data format
 with good reading routines for Python, Matlab and IDL.
 
 ### Parsing
-The first step is just a straight forward parsing of the CSV output of the Mongo database dump.
-While parsing, values of 'null' are being replaced by numpy.NaN.
+The first step is a straight forward parsing of the CSV output of the Mongo database dump.
+While parsing, values of 'null' are being replaced by numpy.NaN, so your analysis code needs to be NaN-aware.
 I made the conscious decision to _NOT_ replace `None` in the `marking` column by NaN because that
 detail is in itself useable data.
 
-Both the `acquisition_date` and the `created_at` column are currently being parsed to a python datetime.
-This has been made optional by calling the reduction routine with the option `--raw_times`.
+Also, I am not including the `user_agent` column in the HDF file, as this would blow up the size of the resulting file immensely. This columns was included for debugging purposes only anyway.
+
+### Date conversion
+
+Both the `acquisition_date` and the `created_at` column are currently being parsed to a python datetime data-type.
+This datatype has the great advantage of available tools that deal with time-related plots, groupings and sortings automatically.
+In case this is not what the user wants, this conversion can be omitted by using the option `--raw_times` when performing the data reduction.
 
 ### Filtering / Cleaning
 
