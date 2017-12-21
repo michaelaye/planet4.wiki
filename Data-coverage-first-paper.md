@@ -6,5 +6,7 @@
 * earliest acquisition date in all of P4 uploaded data is 2006-12-23 00:00:00, which corresponds to season 1.
 
 * 12/23/08 is near the start of Season 2
-* 5/31/11 is near the end of Season 3, so I convinced that the gold standard data is sampling the correct time range.
+* 5/31/11 is near the end of Season 3, 
+
+so Gold data should be sampling correct range.
 
